@@ -19,6 +19,15 @@ export default function Beranda({ setPage }) {
     : 0
   const targetPct = Math.floor((month.omzet / TARGET_BULAN) * 100)
 
+  // grafik omzet 7 hari terakhir, hari ini paling kanan
+  const hariSingkat = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
+  const week = [6, 5, 4, 3, 2, 1, 0].map((offset) => {
+    const d = new Date()
+    d.setDate(d.getDate() - offset)
+    return { offset, label: hariSingkat[d.getDay()], total: omzetOn(db, offset).total }
+  })
+  const weekMax = Math.max(1, ...week.map((d) => d.total))
+
   const waiting = db.transactions
     .filter((t) => t.statusValidasi === 'belum' && !t.dibatalkan)
     .sort((a, b) => new Date(b.waktu) - new Date(a.waktu))
@@ -60,8 +69,16 @@ export default function Beranda({ setPage }) {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 16 }}>
-        <div className="card card-pad">
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(330px, 1.35fr) 1fr 1fr',
+          gridTemplateRows: '1fr 1fr',
+          gap: 16,
+          marginBottom: 16,
+        }}
+      >
+        <div className="card card-pad" style={{ gridRow: 'span 2', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="stat-label">Omzet hari ini</span>
             <Pill tone={delta >= 0 ? 'green' : 'red'}>
@@ -73,6 +90,43 @@ export default function Beranda({ setPage }) {
           <div className="stat-value">{rp(today.total)}</div>
           <div className="stat-note">
             {today.count} transaksi · kemarin {rp(yesterday.total)}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, flex: 1, marginTop: 18, minHeight: 96 }}>
+            {week.map((d) => (
+              <div
+                key={d.offset}
+                title={`${d.label} · ${rp(d.total)}`}
+                style={{
+                  flex: 1, height: '100%',
+                  display: 'flex', flexDirection: 'column',
+                  alignItems: 'center', justifyContent: 'flex-end', gap: 7,
+                }}
+              >
+                <div
+                  style={{
+                    flex: 1, width: '100%',
+                    display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '100%', maxWidth: 30,
+                      height: `${Math.max(4, (d.total / weekMax) * 100)}%`,
+                      borderRadius: '5px 5px 0 0',
+                      background: d.offset === 0 ? 'var(--raspberry)' : 'var(--pink-tint-2)',
+                    }}
+                  />
+                </div>
+                <span
+                  style={{
+                    fontSize: 11, fontWeight: d.offset === 0 ? 800 : 600,
+                    color: d.offset === 0 ? 'var(--raspberry-dark)' : 'var(--faint)',
+                  }}
+                >
+                  {d.label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -95,7 +149,7 @@ export default function Beranda({ setPage }) {
           </div>
         </div>
 
-        <div className="card card-pad">
+        <div className="card card-pad" style={{ gridColumn: 'span 2' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="stat-label">Kas fisik hari ini</span>
             {cashToday ? (
