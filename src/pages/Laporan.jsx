@@ -151,16 +151,16 @@ export default function Laporan() {
             </button>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginLeft: 'auto' }}>
+        <div className="periode-row">
           <span style={{ color: 'var(--muted)', fontSize: 13, fontWeight: 600 }}>Periode</span>
-          <input className="input" type="date" style={{ width: 146 }} value={from} onChange={(e) => setFrom(e.target.value)} />
+          <input className="input" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
           <span style={{ color: 'var(--muted)', fontSize: 13 }}>sampai</span>
-          <input className="input" type="date" style={{ width: 146 }} value={to} onChange={(e) => setTo(e.target.value)} />
+          <input className="input" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
           <button className="btn soft" onClick={apply}>Terapkan</button>
         </div>
       </div>
 
-      <div className="no-print" style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
+      <div className="no-print ekspor-row">
         <button className="btn ghost small" onClick={() => window.print()}>
           <FileDown size={15} /> Ekspor PDF
         </button>
@@ -175,7 +175,7 @@ export default function Laporan() {
         </span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 16 }}>
+      <div className="stat-3">
         <div className="card card-pad">
           <span className="stat-label">Pemasukan</span>
           <div className="stat-value">{rp(data.pemasukan)}</div>
@@ -217,7 +217,7 @@ export default function Laporan() {
             {data.daily.length === 0 && <Empty>Tidak ada data di periode ini.</Empty>}
           </section>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: 16, alignItems: 'start' }}>
+          <div className="laporan-split">
             <section className="card card-pad">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h2 className="card-title">Pemasukan dan pengeluaran</h2>

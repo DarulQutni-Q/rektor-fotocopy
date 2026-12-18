@@ -74,7 +74,7 @@ export default function Validasi() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 364px', gap: 16, alignItems: 'start' }}>
+      <div className="main-side">
         <section className="card" style={{ overflow: 'hidden' }}>
           <table className="tbl" style={{ tableLayout: 'fixed' }}>
             <colgroup>
@@ -113,7 +113,7 @@ export default function Validasi() {
         </section>
 
         {selected && (
-          <section className="card card-pad" style={{ position: 'sticky', top: 24 }}>
+          <section className="card card-pad sticky-side">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2 className="card-title">{selected.id}</h2>
               {statusPill(selected.dibatalkan ? 'dibatalkan' : selected.statusValidasi)}

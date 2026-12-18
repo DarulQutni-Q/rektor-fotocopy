@@ -21,7 +21,7 @@ export default function Nota({ trxId, autoPrint, setPage }) {
   })
 
   return (
-    <div style={{ display: 'flex', gap: 28, alignItems: 'flex-start', justifyContent: 'center', paddingTop: 8 }}>
+    <div className="nota-wrap">
       <div className="nota-paper">
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: 19, fontWeight: 800 }}>Rektor Fotocopy</div>
@@ -75,7 +75,7 @@ export default function Nota({ trxId, autoPrint, setPage }) {
         </div>
       </div>
 
-      <div className="no-print" style={{ width: 300, paddingTop: 6 }}>
+      <div className="no-print nota-side">
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 22 }}>
           <CheckCircle2 size={22} color="var(--green)" style={{ flex: '0 0 auto', marginTop: 1 }} />
           <div>

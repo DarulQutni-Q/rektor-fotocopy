@@ -129,7 +129,7 @@ export default function Stok() {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 16 }}>
+      <div className="stat-3">
         <div className="card card-pad">
           <span className="stat-label">Total item</span>
           <div className="stat-value">{all.length}</div>
@@ -144,14 +144,7 @@ export default function Stok() {
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: isKasir ? '1fr 364px' : '1fr',
-          gap: 16,
-          alignItems: 'start',
-        }}
-      >
+      <div className={isKasir ? 'main-side' : undefined}>
         <div>
           <div className="input-wrap" style={{ marginBottom: 14, maxWidth: 420 }}>
             <Search size={17} />
@@ -166,7 +159,7 @@ export default function Stok() {
         </div>
 
         {isKasir && (
-          <form className="card card-pad" onSubmit={submit} style={{ position: 'sticky', top: 24 }}>
+          <form className="card card-pad sticky-side" onSubmit={submit}>
             <h2 className="card-title" style={{ marginBottom: 4 }}>Barang masuk dari struk</h2>
             <div className="card-sub" style={{ marginBottom: 16 }}>
               Stok bertambah dan pengeluaran tercatat otomatis.
@@ -196,7 +189,7 @@ export default function Stok() {
                 ))}
               </select>
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+            <div className="field-2">
               <label className="field">
                 <span>Jumlah</span>
                 <input

@@ -215,7 +215,7 @@ export default function Kasir({ goNota }) {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 364px', gap: 16, alignItems: 'start' }}>
+      <div className="main-side">
         <div>
           {readyOrders.length > 0 && (
             <section className="card" style={{ marginBottom: 16 }}>
@@ -251,7 +251,7 @@ export default function Kasir({ goNota }) {
             </section>
           )}
 
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 14 }}>
+          <div className="kasir-tools">
             <div className="input-wrap" style={{ flex: 1 }}>
               <Search size={17} />
               <input
@@ -304,7 +304,7 @@ export default function Kasir({ goNota }) {
           )}
         </div>
 
-        <section className="card card-pad" style={{ position: 'sticky', top: 24 }}>
+        <section className="card card-pad sticky-side">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
             <h2 className="card-title">Transaksi baru</h2>
             <span style={{ color: 'var(--muted)', fontSize: 12.5, fontWeight: 600 }}>{nextId}</span>

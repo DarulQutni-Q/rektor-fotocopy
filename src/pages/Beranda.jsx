@@ -69,16 +69,8 @@ export default function Beranda({ setPage }) {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(330px, 1.35fr) 1fr 1fr',
-          gridTemplateRows: '1fr 1fr',
-          gap: 16,
-          marginBottom: 16,
-        }}
-      >
-        <div className="card card-pad" style={{ gridRow: 'span 2', display: 'flex', flexDirection: 'column' }}>
+      <div className="kpi-grid">
+        <div className="card card-pad kpi-main" style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="stat-label">Omzet hari ini</span>
             <Pill tone={delta >= 0 ? 'green' : 'red'}>
@@ -149,7 +141,7 @@ export default function Beranda({ setPage }) {
           </div>
         </div>
 
-        <div className="card card-pad" style={{ gridColumn: 'span 2' }}>
+        <div className="card card-pad kpi-wide">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="stat-label">Kas fisik hari ini</span>
             {cashToday ? (
@@ -171,7 +163,7 @@ export default function Beranda({ setPage }) {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.9fr 1fr', gap: 16, alignItems: 'start' }}>
+      <div className="split-main">
         <section className="card">
           <div className="card-head">
             <div>
@@ -185,14 +177,8 @@ export default function Beranda({ setPage }) {
           <div style={{ padding: '8px 0 6px' }}>
             {waiting.length === 0 && <Empty>Semua transaksi sudah divalidasi.</Empty>}
             {waiting.slice(0, 5).map((t) => (
-              <div
-                key={t.id}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 14,
-                  padding: '12px 22px', borderTop: '1px solid #f3ecef',
-                }}
-              >
-                <div style={{ flex: 1, minWidth: 0 }}>
+              <div key={t.id} className="wait-row">
+                <div className="row-main">
                   <div style={{ fontWeight: 700, fontSize: 13.5 }}>{t.id}</div>
                   <div style={{ color: 'var(--muted)', fontSize: 12.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {itemSummary(t)}
@@ -225,19 +211,13 @@ export default function Beranda({ setPage }) {
           <div style={{ padding: '8px 0 6px' }}>
             {warnings.length === 0 && <Empty>Stok aman semua.</Empty>}
             {warnings.map((p) => (
-              <div
-                key={p.id}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 12,
-                  padding: '12px 22px', borderTop: '1px solid #f3ecef',
-                }}
-              >
+              <div key={p.id} className="warn-row">
                 <AlertTriangle
                   size={17}
                   color={p.stok === 0 ? 'var(--red)' : 'var(--amber)'}
                   style={{ flex: '0 0 auto' }}
                 />
-                <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="row-main">
                   <div style={{ fontWeight: 700, fontSize: 13.5 }}>{p.nama}</div>
                   <div style={{ color: 'var(--muted)', fontSize: 12.5 }}>
                     {p.stok === 0 ? 'Habis' : `Sisa ${p.stok} ${p.satuan}`} · min {p.stokMin}

@@ -44,7 +44,7 @@ export default function Pengguna() {
   }
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', gap: 16, alignItems: 'start' }}>
+    <div className="pengguna-grid">
       <div style={{ display: 'grid', gap: 16 }}>
         <section className="card">
           <div className="card-head">
@@ -57,14 +57,11 @@ export default function Pengguna() {
             {db.users.map((u) => (
               <div
                 key={u.id}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 13,
-                  padding: '13px 22px', borderTop: '1px solid #f3ecef',
-                  opacity: u.aktif ? 1 : 0.55,
-                }}
+                className="user-row"
+                style={{ opacity: u.aktif ? 1 : 0.55 }}
               >
                 <span className="avatar soft">{u.nama[0]}</span>
-                <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="row-main">
                   <div style={{ fontWeight: 700, fontSize: 14 }}>{u.nama}</div>
                   <div style={{ color: 'var(--muted)', fontSize: 12.5 }}>
                     {u.username} · {u.peran}
@@ -235,7 +232,7 @@ function UserModal({ account, onClose, onDone }) {
         <span>Nama</span>
         <input className="input" value={nama} onChange={(e) => setNama(e.target.value)} autoFocus />
       </label>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+      <div className="field-2">
         <label className="field">
           <span>Username</span>
           <input className="input" value={username} onChange={(e) => setUsername(e.target.value)} />

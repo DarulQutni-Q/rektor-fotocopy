@@ -76,7 +76,7 @@ export default function Pesanan() {
   }
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 16, alignItems: 'start' }}>
+    <div className="form-board">
       <form className="card card-pad" onSubmit={submit}>
         <h2 className="card-title" style={{ marginBottom: 18 }}>Pesanan baru</h2>
         {error && <div className="form-error">{error}</div>}

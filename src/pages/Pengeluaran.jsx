@@ -80,11 +80,11 @@ export default function Pengeluaran() {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16, alignItems: 'start' }}>
+      <div className="two-col">
         <form className="card card-pad" onSubmit={submitExpense}>
           <h2 className="card-title" style={{ marginBottom: 18 }}>Catat pengeluaran</h2>
           {error && <div className="form-error">{error}</div>}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+          <div className="field-2">
             <label className="field">
               <span>Tanggal</span>
               <input className="input" type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)} />
