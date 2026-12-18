@@ -248,10 +248,20 @@ export function buildSeed() {
     const chosen = olderOffsets.slice(0, 16)
     const base = Math.floor(16 / chosen.length)
     let extra = 16 - base * chosen.length
-    const per = Math.floor(olderTotal / chosen.length / 500) * 500
+    // total harian divariasikan pakai bobot, biar rekap tidak menampilkan
+    // angka yang sama persis berhari-hari. Jumlahnya tetap olderTotal persis,
+    // hari terakhir menampung sisa pembulatan.
+    const weights = [
+      0.91, 1.05, 0.96, 1.08, 0.86, 1.01, 0.93, 1.06,
+      0.99, 1.03, 0.88, 1.0, 0.9, 1.07, 0.94, 1.02,
+    ].slice(0, chosen.length)
+    const weightSum = weights.reduce((s, w) => s + w, 0)
     let left = olderTotal
     chosen.forEach((offset, i) => {
-      const total = i === chosen.length - 1 ? left : per
+      const total =
+        i === chosen.length - 1
+          ? left
+          : Math.round((olderTotal * weights[i]) / weightSum / 500) * 500
       left -= total
       olderDays.push({ offset, n: base + (extra-- > 0 ? 1 : 0), total })
     })

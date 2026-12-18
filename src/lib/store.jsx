@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { buildSeed } from './seed.js'
 import { dateKey } from './format.js'
 
-const DB_KEY = 'rektor-fotocopy-db-v1'
+const DB_KEY = 'rektor-fotocopy-db-v2'
 const SESSION_KEY = 'rektor-fotocopy-session'
 
 const StoreContext = createContext(null)
