@@ -39,6 +39,10 @@ function Shell() {
     setPage(user ? MENUS[user.peran][0].key : null)
   }, [user?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [page])
+
   if (!user) return <Login />
   const current = page || MENUS[user.peran][0].key
   const [title, sub] = HEADS[current](user)
