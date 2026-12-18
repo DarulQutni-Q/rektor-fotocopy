@@ -19,7 +19,9 @@ export default function Validasi() {
   const [error, setError] = useState('')
 
   const rows = useMemo(() => {
-    const all = [...db.transactions].sort((a, b) => new Date(b.waktu) - new Date(a.waktu))
+    const all = [...db.transactions].sort(
+      (a, b) => new Date(b.waktu) - new Date(a.waktu) || b.id.localeCompare(a.id),
+    )
     if (tab === 'semua') return all
     if (tab === 'dibatalkan') return all.filter((t) => t.dibatalkan)
     return all.filter((t) => !t.dibatalkan && t.statusValidasi === tab)
@@ -74,7 +76,11 @@ export default function Validasi() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 364px', gap: 16, alignItems: 'start' }}>
         <section className="card" style={{ overflow: 'hidden' }}>
-          <table className="tbl">
+          <table className="tbl" style={{ tableLayout: 'fixed' }}>
+            <colgroup>
+              <col style={{ width: 96 }} /><col style={{ width: 62 }} /><col />
+              <col style={{ width: 104 }} /><col style={{ width: 148 }} />
+            </colgroup>
             <thead>
               <tr>
                 <th>No</th><th>Jam</th><th>Item</th><th className="num">Total</th><th>Status</th>
@@ -87,9 +93,9 @@ export default function Validasi() {
                   className={`clickable ${selected?.id === t.id ? 'selected' : ''}`}
                   onClick={() => { setSelectedId(t.id); setNote(''); setError('') }}
                 >
-                  <td style={{ fontWeight: 700 }}>{t.id}</td>
+                  <td style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{t.id}</td>
                   <td>{jam(t.waktu)}</td>
-                  <td style={{ color: 'var(--muted)', maxWidth: 300, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {t.items.map((x) => `${x.nama} × ${x.jumlah}`).join(', ')}
                   </td>
                   <td className="num" style={{ fontWeight: 700 }}>{rp(t.total)}</td>

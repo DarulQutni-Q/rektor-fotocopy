@@ -440,10 +440,9 @@ export default function Kasir({ goNota }) {
                       <button className="link-btn" onClick={() => { setCorrecting(t); setReason('') }}>
                         Koreksi
                       </button>
-                      {'  '}
                       <button
                         className="link-btn"
-                        style={{ color: 'var(--red)' }}
+                        style={{ color: 'var(--red)', marginLeft: 14 }}
                         onClick={() => { setCancelling(t); setReason('') }}
                       >
                         Batalkan

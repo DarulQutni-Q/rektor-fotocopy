@@ -153,9 +153,9 @@ export default function Laporan() {
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginLeft: 'auto' }}>
           <span style={{ color: 'var(--muted)', fontSize: 13, fontWeight: 600 }}>Periode</span>
-          <input className="input" type="date" style={{ width: 160 }} value={from} onChange={(e) => setFrom(e.target.value)} />
+          <input className="input" type="date" style={{ width: 146 }} value={from} onChange={(e) => setFrom(e.target.value)} />
           <span style={{ color: 'var(--muted)', fontSize: 13 }}>sampai</span>
-          <input className="input" type="date" style={{ width: 160 }} value={to} onChange={(e) => setTo(e.target.value)} />
+          <input className="input" type="date" style={{ width: 146 }} value={to} onChange={(e) => setTo(e.target.value)} />
           <button className="btn soft" onClick={apply}>Terapkan</button>
         </div>
       </div>

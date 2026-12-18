@@ -17,7 +17,7 @@ export default function Beranda({ setPage }) {
   const delta = yesterday.total
     ? ((today.total - yesterday.total) / yesterday.total) * 100
     : 0
-  const targetPct = Math.round((month.omzet / TARGET_BULAN) * 100)
+  const targetPct = Math.floor((month.omzet / TARGET_BULAN) * 100)
 
   const waiting = db.transactions
     .filter((t) => t.statusValidasi === 'belum' && !t.dibatalkan)

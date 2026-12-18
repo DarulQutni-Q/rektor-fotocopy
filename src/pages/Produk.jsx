@@ -92,7 +92,11 @@ export default function Produk() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 364px', gap: 16, alignItems: 'start' }}>
         <section className="card" style={{ overflow: 'hidden' }}>
-          <table className="tbl">
+          <table className="tbl" style={{ tableLayout: 'fixed' }}>
+            <colgroup>
+              <col /><col style={{ width: 84 }} /><col style={{ width: 68 }} />
+              <col style={{ width: 96 }} /><col style={{ width: 88 }} /><col style={{ width: 142 }} />
+            </colgroup>
             <thead>
               <tr>
                 <th>Nama</th><th>Kategori</th><th>Satuan</th>
@@ -120,10 +124,9 @@ export default function Produk() {
                     >
                       Ubah
                     </button>
-                    {'  '}
                     <button
                       className="link-btn"
-                      style={{ color: p.aktif ? 'var(--red)' : 'var(--green)' }}
+                      style={{ color: p.aktif ? 'var(--red)' : 'var(--green)', marginLeft: 14 }}
                       onClick={(e) => { e.stopPropagation(); toggleActive(p) }}
                     >
                       {p.aktif ? 'Nonaktifkan' : 'Aktifkan'}

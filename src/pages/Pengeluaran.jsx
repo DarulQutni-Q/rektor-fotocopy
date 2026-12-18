@@ -134,7 +134,7 @@ export default function Pengeluaran() {
               <b
                 style={{
                   fontSize: 17,
-                  color: selisih === 0 ? 'var(--green)' : selisih < 0 ? 'var(--red)' : '#b97a14',
+                  color: fisik === 0 ? 'var(--faint)' : selisih === 0 ? 'var(--green)' : selisih < 0 ? 'var(--red)' : '#b97a14',
                 }}
               >
                 {fisik === 0 ? rp(0) : `${selisih < 0 ? '-' : selisih > 0 ? '+' : ''}${rp(Math.abs(selisih))}`}
