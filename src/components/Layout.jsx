@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import {
   LayoutDashboard,
   BadgeCheck,
@@ -11,6 +12,8 @@ import {
   ClipboardList,
   LogOut,
   CheckCircle2,
+  Menu,
+  X,
 } from 'lucide-react'
 import { useStore } from '../lib/store.jsx'
 import { tglPanjang } from '../lib/format.js'
@@ -37,20 +40,59 @@ export const MENUS = {
 
 export function Layout({ page, setPage, title, sub, children }) {
   const { db, user, logout, toast } = useStore()
+  const [drawer, setDrawer] = useState(false)
   const menu = MENUS[user.peran]
   const waiting = db.transactions.filter(
     (t) => t.statusValidasi === 'belum' && !t.dibatalkan,
   ).length
 
+  useEffect(() => {
+    if (!drawer) return
+    const onKey = (e) => e.key === 'Escape' && setDrawer(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [drawer])
+
+  const go = (key) => {
+    setPage(key)
+    setDrawer(false)
+  }
+
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <header className="topbar">
+        <button
+          className="menu-btn"
+          onClick={() => setDrawer(true)}
+          aria-label="Buka menu"
+        >
+          <Menu size={22} />
+        </button>
+        <div className="brand-tile">R</div>
+        <div className="topbar-name">Rektor Fotocopy</div>
+        <div className="avatar">{user.nama[0]}</div>
+      </header>
+
+      <div
+        className={`drawer-backdrop ${drawer ? 'open' : ''}`}
+        onClick={() => setDrawer(false)}
+        aria-hidden="true"
+      />
+
+      <aside className={`sidebar ${drawer ? 'open' : ''}`}>
         <div className="brand">
           <div className="brand-tile">R</div>
           <div>
             <div className="brand-name">Rektor Fotocopy</div>
             <div className="brand-sub">Pencatatan dan laporan</div>
           </div>
+          <button
+            className="drawer-close"
+            onClick={() => setDrawer(false)}
+            aria-label="Tutup menu"
+          >
+            <X size={19} />
+          </button>
         </div>
 
         <div className="menu-label">Menu {user.peran}</div>
@@ -61,7 +103,7 @@ export function Layout({ page, setPage, title, sub, children }) {
               <button
                 key={m.key}
                 className={`menu-item ${page === m.key ? 'active' : ''}`}
-                onClick={() => setPage(m.key)}
+                onClick={() => go(m.key)}
               >
                 <Icon size={18} />
                 {m.label}
