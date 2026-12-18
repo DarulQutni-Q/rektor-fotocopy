@@ -487,6 +487,11 @@ table.tbl { width: 100%; border-collapse: collapse; }
   justify-content: center; padding-top: 8px;
 }
 .nota-side { width: 300px; padding-top: 6px; }
+/* anak grid boleh menyusut, tabel di dalamnya yang digeser */
+.kpi-grid > *, .split-main > *, .main-side > *, .form-board > *,
+.two-col > *, .pengguna-grid > *, .stat-3 > *, .laporan-split > * {
+  min-width: 0;
+}
 
 /* ---------- print ---------- */
 @media print {
@@ -554,6 +559,8 @@ table.tbl { width: 100%; border-collapse: collapse; }
   .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
   .sidebar .menu-item { padding: 12px; }
   .sidebar .logout-btn { padding: 10px; }
+  .sidebar .brand-name { font-size: 15px; white-space: nowrap; }
+  .sidebar .brand-sub { white-space: nowrap; }
 
   .content-inner { padding: 20px 16px 44px; }
   .page-head { flex-direction: column; gap: 5px; margin-bottom: 18px; }
@@ -599,9 +606,13 @@ table.tbl { width: 100%; border-collapse: collapse; }
   .board > div { flex: 0 0 82vw; scroll-snap-align: start; }
 
   .produk-tools { flex-wrap: wrap; }
+  .produk-tools .tabs { flex: 1 1 100%; }
   .produk-tools .input-wrap { flex: 1 1 150px; }
+  .produk-tools .btn { white-space: nowrap; }
   .periode-row { margin-left: 0; flex-wrap: wrap; width: 100%; }
+  .periode-row > span:first-child { flex-basis: 100%; }
   .periode-row .input { flex: 1; width: auto; min-width: 0; }
+  .periode-row .btn { flex: 1 1 100%; }
   .ekspor-row { flex-wrap: wrap; }
   .bars { gap: 4px; }
   .bar { width: 7px; }
@@ -621,7 +632,7 @@ table.tbl { width: 100%; border-collapse: collapse; }
   /* tabel digeser di dalam kartunya, halaman tidak ikut geser */
   .tbl th { padding: 10px 14px 8px; }
   .tbl td { padding: 11px 14px; }
-  .tbl-wrap .tbl { min-width: 600px; }
+  .tbl-wrap .tbl { min-width: 660px; }
   .tbl-wrap .tbl.compact { min-width: 470px; }
   .modal-backdrop { padding: 14px; }
   .modal { max-width: 92vw; padding: 20px; max-height: 90dvh; overflow-y: auto; }
