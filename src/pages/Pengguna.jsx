@@ -135,7 +135,8 @@ export default function Pengguna() {
         <div className="card-head">
           <h2 className="card-title">Matriks hak akses</h2>
         </div>
-        <table className="tbl" style={{ marginTop: 8 }}>
+        <div className="tbl-wrap">
+          <table className="tbl compact" style={{ marginTop: 8 }}>
           <thead>
             <tr>
               <th>Fungsi</th>
@@ -162,7 +163,8 @@ export default function Pengguna() {
               </tr>
             ))}
           </tbody>
-        </table>
+          </table>
+        </div>
         <div style={{ padding: '13px 22px', color: 'var(--muted)', fontSize: 12.5, borderTop: '1px solid #f3ecef' }}>
           K = Kelola · C = Catat · L = Lihat · - = tanpa akses
         </div>

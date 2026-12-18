@@ -418,7 +418,8 @@ export default function Kasir({ goNota }) {
             <div className="card-sub">Batalkan atau koreksi wajib pakai alasan, transaksi tidak pernah terhapus.</div>
           </div>
         </div>
-        <table className="tbl" style={{ marginTop: 8 }}>
+        <div className="tbl-wrap">
+          <table className="tbl" style={{ marginTop: 8 }}>
           <thead>
             <tr>
               <th>No</th><th>Jam</th><th>Item</th><th className="num">Total</th><th>Status</th><th />
@@ -453,7 +454,8 @@ export default function Kasir({ goNota }) {
               </tr>
             ))}
           </tbody>
-        </table>
+          </table>
+        </div>
       </section>
 
       {cancelling && (

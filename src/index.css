@@ -245,6 +245,7 @@ a { color: var(--raspberry); }
 .tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(44, 20, 48, 0.12); }
 
 table.tbl { width: 100%; border-collapse: collapse; }
+.tbl-wrap { overflow-x: auto; }
 .tbl th {
   text-align: left; font-size: 11.5px; font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);
@@ -616,6 +617,12 @@ table.tbl { width: 100%; border-collapse: collapse; }
   .tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .link-btn { padding: 6px 2px; }
+
+  /* tabel digeser di dalam kartunya, halaman tidak ikut geser */
+  .tbl th { padding: 10px 14px 8px; }
+  .tbl td { padding: 11px 14px; }
+  .tbl-wrap .tbl { min-width: 600px; }
+  .tbl-wrap .tbl.compact { min-width: 470px; }
   .modal-backdrop { padding: 14px; }
   .modal { max-width: 92vw; padding: 20px; max-height: 90dvh; overflow-y: auto; }
 }

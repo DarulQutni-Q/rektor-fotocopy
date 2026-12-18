@@ -196,7 +196,8 @@ export default function Laporan() {
         <>
           <section className="card" style={{ overflow: 'hidden', marginBottom: 16 }}>
             <div className="card-head"><h2 className="card-title">Rekap harian</h2></div>
-            <table className="tbl" style={{ marginTop: 8 }}>
+            <div className="tbl-wrap">
+              <table className="tbl" style={{ marginTop: 8 }}>
               <thead>
                 <tr><th>Tanggal</th><th className="num">Transaksi</th><th className="num">Pemasukan</th><th className="num">Pengeluaran</th><th className="num">Selisih</th></tr>
               </thead>
@@ -213,7 +214,8 @@ export default function Laporan() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
             {data.daily.length === 0 && <Empty>Tidak ada data di periode ini.</Empty>}
           </section>
 
@@ -255,7 +257,8 @@ export default function Laporan() {
       {tab === 'bulanan' && (
         <section className="card" style={{ overflow: 'hidden' }}>
           <div className="card-head"><h2 className="card-title">Rekap bulanan</h2></div>
-          <table className="tbl" style={{ marginTop: 8 }}>
+          <div className="tbl-wrap">
+            <table className="tbl" style={{ marginTop: 8 }}>
             <thead>
               <tr><th>Bulan</th><th className="num">Transaksi</th><th className="num">Pemasukan</th><th className="num">Pengeluaran</th><th className="num">Selisih</th></tr>
             </thead>
@@ -272,7 +275,8 @@ export default function Laporan() {
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+          </div>
           {data.monthly.length === 0 && <Empty>Tidak ada data di periode ini.</Empty>}
         </section>
       )}
@@ -281,7 +285,8 @@ export default function Laporan() {
         <div style={{ display: 'grid', gap: 16 }}>
           <section className="card" style={{ overflow: 'hidden' }}>
             <div className="card-head"><h2 className="card-title">Sisa stok</h2></div>
-            <table className="tbl" style={{ marginTop: 8 }}>
+            <div className="tbl-wrap">
+              <table className="tbl" style={{ marginTop: 8 }}>
               <thead>
                 <tr><th>Barang</th><th>Satuan</th><th className="num">Sisa</th><th className="num">Min</th><th>Status</th></tr>
               </thead>
@@ -296,7 +301,8 @@ export default function Laporan() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
           </section>
 
           <section className="card" style={{ overflow: 'hidden' }}>
@@ -306,7 +312,8 @@ export default function Laporan() {
                 <div className="card-sub">Barang masuk dan keluar di periode terpilih</div>
               </div>
             </div>
-            <table className="tbl" style={{ marginTop: 8 }}>
+            <div className="tbl-wrap">
+              <table className="tbl" style={{ marginTop: 8 }}>
               <thead>
                 <tr><th>Tanggal</th><th>Barang</th><th>Jenis</th><th className="num">Jumlah</th><th>Keterangan</th></tr>
               </thead>
@@ -327,7 +334,8 @@ export default function Laporan() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
             {data.mutations.length === 0 && <Empty>Tidak ada mutasi di periode ini.</Empty>}
             {data.mutations.length > 15 && (
               <div style={{ padding: '12px 22px', color: 'var(--muted)', fontSize: 12.5, borderTop: '1px solid #f3ecef' }}>

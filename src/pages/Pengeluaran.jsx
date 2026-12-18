@@ -174,7 +174,8 @@ export default function Pengeluaran() {
           <h2 className="card-title">Pengeluaran bulan ini</h2>
           <span style={{ fontWeight: 800 }}>Total {rp(month.pengeluaran)}</span>
         </div>
-        <table className="tbl" style={{ marginTop: 8 }}>
+        <div className="tbl-wrap">
+          <table className="tbl" style={{ marginTop: 8 }}>
           <thead>
             <tr>
               <th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Dicatat</th><th className="num">Nominal</th>
@@ -193,7 +194,8 @@ export default function Pengeluaran() {
               </tr>
             ))}
           </tbody>
-        </table>
+          </table>
+        </div>
         {monthExpenses.length === 0 && <Empty>Belum ada pengeluaran bulan ini.</Empty>}
       </section>
     </div>

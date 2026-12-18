@@ -95,7 +95,8 @@ export default function Stok() {
 
   const table = (
     <section className="card" style={{ overflow: 'hidden' }}>
-      <table className="tbl">
+      <div className="tbl-wrap">
+        <table className="tbl">
         <thead>
           <tr>
             <th>Barang</th><th>Satuan</th><th className="num">Sisa</th>
@@ -122,7 +123,8 @@ export default function Stok() {
             )
           })}
         </tbody>
-      </table>
+        </table>
+      </div>
       {items.length === 0 && <Empty>Tidak ada barang yang cocok.</Empty>}
     </section>
   )

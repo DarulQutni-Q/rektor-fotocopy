@@ -76,7 +76,8 @@ export default function Validasi() {
 
       <div className="main-side">
         <section className="card" style={{ overflow: 'hidden' }}>
-          <table className="tbl" style={{ tableLayout: 'fixed' }}>
+          <div className="tbl-wrap">
+            <table className="tbl" style={{ tableLayout: 'fixed' }}>
             <colgroup>
               <col style={{ width: 96 }} /><col style={{ width: 62 }} /><col />
               <col style={{ width: 104 }} /><col style={{ width: 148 }} />
@@ -103,7 +104,8 @@ export default function Validasi() {
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+          </div>
           {rows.length === 0 && <Empty>Tidak ada transaksi di kategori ini.</Empty>}
           {rows.length > 14 && (
             <div style={{ padding: '12px 22px', color: 'var(--muted)', fontSize: 12.5, borderTop: '1px solid #f3ecef' }}>

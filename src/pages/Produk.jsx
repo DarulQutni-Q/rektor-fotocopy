@@ -92,7 +92,8 @@ export default function Produk() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 364px', gap: 16, alignItems: 'start' }}>
         <section className="card" style={{ overflow: 'hidden' }}>
-          <table className="tbl" style={{ tableLayout: 'fixed' }}>
+          <div className="tbl-wrap">
+            <table className="tbl" style={{ tableLayout: 'fixed' }}>
             <colgroup>
               <col /><col style={{ width: 84 }} /><col style={{ width: 68 }} />
               <col style={{ width: 96 }} /><col style={{ width: 88 }} /><col style={{ width: 168 }} />
@@ -135,7 +136,8 @@ export default function Produk() {
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+          </div>
           {products.length === 0 && <Empty>Tidak ada produk yang cocok.</Empty>}
         </section>
 
