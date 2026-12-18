@@ -64,7 +64,7 @@ export default function Produk() {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 }}>
+      <div className="produk-tools">
         <div className="tabs">
           {CATEGORIES.map((c) => (
             <button
@@ -90,7 +90,7 @@ export default function Produk() {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 364px', gap: 16, alignItems: 'start' }}>
+      <div className="main-side">
         <section className="card" style={{ overflow: 'hidden' }}>
           <div className="tbl-wrap">
             <table className="tbl" style={{ tableLayout: 'fixed' }}>
@@ -266,7 +266,7 @@ function ProductModal({ product, onClose, onDone }) {
         <span>Nama</span>
         <input className="input" value={nama} onChange={(e) => setNama(e.target.value)} autoFocus />
       </label>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+      <div className="field-2">
         <label className="field">
           <span>Kategori</span>
           <select className="select" value={kategori} onChange={(e) => setKategori(e.target.value)}>
@@ -285,7 +285,7 @@ function ProductModal({ product, onClose, onDone }) {
         <MoneyInput value={harga} onChange={setHarga} />
       </label>
       {isBarang && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+        <div className="field-2">
           <label className="field">
             <span>Stok saat ini</span>
             <input className="input" type="number" min="0" value={stok} onChange={(e) => setStok(parseInt(e.target.value || '0', 10))} />
