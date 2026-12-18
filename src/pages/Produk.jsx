@@ -95,7 +95,7 @@ export default function Produk() {
           <table className="tbl" style={{ tableLayout: 'fixed' }}>
             <colgroup>
               <col /><col style={{ width: 84 }} /><col style={{ width: 68 }} />
-              <col style={{ width: 96 }} /><col style={{ width: 88 }} /><col style={{ width: 142 }} />
+              <col style={{ width: 96 }} /><col style={{ width: 88 }} /><col style={{ width: 168 }} />
             </colgroup>
             <thead>
               <tr>
