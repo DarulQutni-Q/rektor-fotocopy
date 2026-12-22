@@ -90,13 +90,13 @@ export default function Produk() {
         </button>
       </div>
 
-      <div className="main-side">
+      <div className="produk-layout">
         <section className="card" style={{ overflow: 'hidden' }}>
           <div className="tbl-wrap">
-            <table className="tbl" style={{ tableLayout: 'fixed' }}>
+            <table className="tbl produk-table" style={{ tableLayout: 'fixed' }}>
             <colgroup>
-              <col /><col style={{ width: 84 }} /><col style={{ width: 68 }} />
-              <col style={{ width: 96 }} /><col style={{ width: 88 }} /><col style={{ width: 168 }} />
+              <col style={{ width: 184 }} /><col style={{ width: 80 }} /><col style={{ width: 68 }} />
+              <col style={{ width: 86 }} /><col style={{ width: 84 }} /><col style={{ width: 158 }} />
             </colgroup>
             <thead>
               <tr>

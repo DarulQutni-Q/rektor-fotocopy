@@ -462,6 +462,9 @@ table.tbl { width: 100%; border-collapse: collapse; }
 .kpi-wide { grid-column: span 2; }
 .split-main { display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; align-items: start; }
 .main-side { display: grid; grid-template-columns: 1fr 364px; gap: 16px; align-items: start; }
+.produk-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.tbl.produk-table { min-width: 660px; }
+.tbl.produk-table th, .tbl.produk-table td { padding-left: 14px; padding-right: 14px; overflow-wrap: break-word; }
 .form-board { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
 .pengguna-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
@@ -493,7 +496,7 @@ table.tbl { width: 100%; border-collapse: collapse; }
 }
 .nota-side { width: 300px; padding-top: 6px; }
 /* anak grid boleh menyusut, tabel di dalamnya yang digeser */
-.kpi-grid > *, .split-main > *, .main-side > *, .form-board > *,
+.kpi-grid > *, .split-main > *, .main-side > *, .produk-layout > *, .form-board > *,
 .two-col > *, .pengguna-grid > *, .stat-3 > *, .laporan-split > * {
   min-width: 0;
 }
@@ -579,7 +582,7 @@ table.tbl { width: 100%; border-collapse: collapse; }
   .card-pad { padding: 16px; }
   .card-head { padding: 16px 16px 0; }
   .stat-value { font-size: 24px; }
-  .kpi-grid, .split-main, .main-side, .form-board,
+  .kpi-grid, .split-main, .main-side, .produk-layout, .form-board,
   .two-col, .pengguna-grid, .stat-3, .laporan-split {
     grid-template-columns: 1fr;
   }
