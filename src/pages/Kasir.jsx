@@ -252,7 +252,7 @@ export default function Kasir({ goNota }) {
           )}
 
           <div className="kasir-tools">
-            <div className="input-wrap" style={{ flex: 1 }}>
+            <div className="input-wrap">
               <Search size={17} />
               <input
                 ref={searchRef}

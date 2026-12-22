@@ -485,7 +485,9 @@ table.tbl { width: 100%; border-collapse: collapse; }
   display: flex; align-items: center; gap: 13px;
   padding: 13px 22px; border-top: 1px solid #f3ecef;
 }
-.kasir-tools { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.kasir-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.kasir-tools .input-wrap { flex: 1 1 320px; min-width: min(320px, 100%); }
+.kasir-tools .tabs { flex: 0 0 auto; }
 .produk-tools { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
 .periode-row { display: flex; gap: 8px; align-items: center; margin-left: auto; }
 .periode-row .input { width: 146px; }
