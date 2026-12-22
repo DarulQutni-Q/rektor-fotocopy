@@ -91,12 +91,12 @@ export default function Produk() {
       </div>
 
       <div className="produk-layout">
-        <section className="card" style={{ overflow: 'hidden' }}>
+        <section className="card produk-table-card" style={{ overflow: 'hidden' }}>
           <div className="tbl-wrap">
             <table className="tbl produk-table" style={{ tableLayout: 'fixed' }}>
             <colgroup>
-              <col style={{ width: 184 }} /><col style={{ width: 80 }} /><col style={{ width: 68 }} />
-              <col style={{ width: 86 }} /><col style={{ width: 84 }} /><col style={{ width: 158 }} />
+              <col style={{ width: 176 }} /><col style={{ width: 88 }} /><col style={{ width: 76 }} />
+              <col style={{ width: 84 }} /><col style={{ width: 84 }} /><col style={{ width: 152 }} />
             </colgroup>
             <thead>
               <tr>
@@ -141,8 +141,7 @@ export default function Produk() {
           {products.length === 0 && <Empty>Tidak ada produk yang cocok.</Empty>}
         </section>
 
-        <div style={{ display: 'grid', gap: 16 }}>
-          <section className="card card-pad">
+          <section className="card card-pad produk-price-card">
             <h2 className="card-title">Ubah harga</h2>
             <div className="card-sub" style={{ marginBottom: 16 }}>
               {selected.nama} · {selected.kategori}
@@ -168,7 +167,7 @@ export default function Produk() {
             </p>
           </section>
 
-          <section className="card">
+          <section className="card produk-history-card">
             <div className="card-head">
               <h2 className="card-title">Riwayat perubahan harga</h2>
             </div>
@@ -194,7 +193,6 @@ export default function Produk() {
               ))}
             </div>
           </section>
-        </div>
       </div>
 
       {editing && (
