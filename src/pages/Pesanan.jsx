@@ -161,7 +161,7 @@ export default function Pesanan() {
             )}
             {byStatus[col.status].map((o) => (
               <article key={o.id} className="order-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                   <span style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--faint)', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>
                     {o.id}
                   </span>
@@ -181,7 +181,7 @@ export default function Pesanan() {
                 {col.action && (
                   <button
                     className="btn soft small block"
-                    style={{ marginTop: 12, whiteSpace: 'nowrap', fontSize: 12.5, padding: '7px 8px' }}
+                    style={{ marginTop: 12, whiteSpace: 'normal', lineHeight: 1.25, fontSize: 12.5, padding: '7px 8px' }}
                     onClick={() => advance(o, col.next)}
                   >
                     {col.action} <ArrowRight size={14} />
