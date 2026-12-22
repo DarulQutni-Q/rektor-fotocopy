@@ -76,7 +76,7 @@ export default function Produk() {
             </button>
           ))}
         </div>
-        <div className="input-wrap" style={{ flex: 1, maxWidth: 380 }}>
+        <div className="input-wrap">
           <Search size={17} />
           <input
             className="input"

@@ -501,6 +501,7 @@ table.tbl { width: 100%; border-collapse: collapse; }
 .kasir-tools .input-wrap { flex: 1 1 320px; min-width: min(320px, 100%); }
 .kasir-tools .tabs { flex: 0 0 auto; }
 .produk-tools { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.produk-tools .input-wrap { flex: 1; max-width: 380px; }
 .periode-row { display: flex; gap: 8px; align-items: center; margin-left: auto; }
 .periode-row .input { width: 146px; }
 .ekspor-row { display: flex; gap: 10px; margin-bottom: 16px; }
@@ -609,6 +610,7 @@ table.tbl { width: 100%; border-collapse: collapse; }
     grid-template-columns: 1fr;
   }
   .produk-layout { grid-template-areas: "price" "table" "history"; }
+  .produk-tools .btn { margin-left: auto; }
   .kpi-grid { grid-template-rows: none; }
   .kpi-main { grid-row: auto; }
   .kpi-wide { grid-column: auto; }
@@ -638,7 +640,7 @@ table.tbl { width: 100%; border-collapse: collapse; }
 
   .produk-tools { flex-wrap: wrap; }
   .produk-tools .tabs { flex: 1 1 100%; }
-  .produk-tools .input-wrap { flex: 1 1 150px; }
+  .produk-tools .input-wrap { flex: 1 1 100%; max-width: none; }
   .produk-tools .btn { white-space: nowrap; }
   .periode-row { margin-left: 0; flex-wrap: wrap; width: 100%; }
   .periode-row > span:first-child { flex-basis: 100%; }
