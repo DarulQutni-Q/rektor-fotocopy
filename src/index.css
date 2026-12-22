@@ -230,6 +230,7 @@ a { color: var(--raspberry); }
   border-color: var(--raspberry);
   box-shadow: 0 0 0 3px var(--pink-tint);
 }
+.select { padding-right: 34px; text-overflow: ellipsis; }
 .textarea { resize: vertical; min-height: 64px; }
 .input-wrap { position: relative; }
 .input-wrap svg {

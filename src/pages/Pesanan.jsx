@@ -98,7 +98,7 @@ export default function Pesanan() {
           >
             {layanan.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.nama} · {rp(p.harga)}/{p.satuan}
+                {p.nama} · {rp(p.harga)}
               </option>
             ))}
           </select>
