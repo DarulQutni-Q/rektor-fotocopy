@@ -404,7 +404,7 @@ export default function Kasir({ goNota }) {
               style={{ color: 'var(--muted)', justifySelf: 'center' }}
               onClick={clearCart}
             >
-              <Trash2 size={13} style={{ verticalAlign: -2, marginRight: 5 }} />
+              <Trash2 size={13} />
               Kosongkan keranjang
             </button>
           </div>
