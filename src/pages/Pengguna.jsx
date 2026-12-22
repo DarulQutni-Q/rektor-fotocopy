@@ -6,7 +6,7 @@ import { Pill, Modal } from '../components/ui.jsx'
 
 const MATRIX = [
   ['Kelola akun pengguna', 'K', '-', '-'],
-  ['Kelola produk dan tarif', 'K', '-', 'L'],
+  ['Kelola produk dan tarif', 'K', 'L', 'L'],
   ['Catat pesanan layanan', 'L', 'L', 'C'],
   ['Catat transaksi dan cetak nota', 'L', 'C', '-'],
   ['Batalkan atau koreksi transaksi', 'L', 'C', '-'],
@@ -15,8 +15,8 @@ const MATRIX = [
   ['Lihat sisa stok', 'L', 'L', 'L'],
   ['Catat pengeluaran', 'L', 'C', '-'],
   ['Input kas fisik akhir hari', 'L', 'C', '-'],
-  ['Rekap harian', 'L', '-', '-'],
-  ['Rekap bulanan, stok, terlaris', 'L', '-', '-'],
+  ['Rekap harian', 'L', 'L', '-'],
+  ['Rekap bulanan, laporan stok, dan produk terlaris', 'L', '-', '-'],
 ]
 
 const SECURITY = [
@@ -172,6 +172,7 @@ export default function Pengguna() {
 
       {editing && (
         <UserModal
+          selfId={user.id}
           account={editing === 'baru' ? null : editing}
           onClose={() => setEditing(null)}
           onDone={(msg) => { setEditing(null); showToast(msg) }}
@@ -181,7 +182,7 @@ export default function Pengguna() {
   )
 }
 
-function UserModal({ account, onClose, onDone }) {
+function UserModal({ account, selfId, onClose, onDone }) {
   const { db, mutate } = useStore()
   const [nama, setNama] = useState(account?.nama || '')
   const [username, setUsername] = useState(account?.username || '')
@@ -241,7 +242,7 @@ function UserModal({ account, onClose, onDone }) {
         </label>
         <label className="field">
           <span>Peran</span>
-          <select className="select" value={peran} onChange={(e) => setPeran(e.target.value)}>
+          <select className="select" value={peran} disabled={account?.id === selfId} onChange={(e) => setPeran(e.target.value)}>
             <option>Owner</option>
             <option>Kasir</option>
             <option>Operator</option>
