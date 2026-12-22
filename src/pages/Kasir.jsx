@@ -176,11 +176,29 @@ export default function Kasir({ goNota }) {
         oleh: user.nama,
         teks: `Dibatalkan ${user.nama} ${jam(new Date())}. Alasan: ${reason.trim()}`,
       })
-      // stok barang dikembalikan
-      t.items.forEach((x) => {
+      // stok barang dikembalikan dan mutasinya tercatat
+      t.items.forEach((x, i) => {
         const p = d.products.find((y) => y.id === x.produkId)
-        if (p && p.stok != null) p.stok += x.jumlah
+        if (p && p.stok != null) {
+          p.stok += x.jumlah
+          d.mutations.unshift({
+            id: `MUT-BATAL-${t.id}-${i}-${Date.now()}`,
+            tanggal: new Date().toISOString(),
+            produkId: p.id,
+            nama: p.nama,
+            jenis: 'masuk',
+            jumlah: x.jumlah,
+            keterangan: `Pembatalan ${t.id}`,
+          })
+        }
       })
+      if (t.pesananId) {
+        const order = d.orders.find((o) => o.id === t.pesananId)
+        if (order && order.transaksiId === t.id) {
+          order.status = 'selesai'
+          delete order.transaksiId
+        }
+      }
     })
     showToast(`${cancelling.id} dibatalkan, stok dikembalikan.`)
     setCancelling(null)
@@ -189,14 +207,45 @@ export default function Kasir({ goNota }) {
 
   const doCorrect = (newItems) => {
     if (!reason.trim()) return
+    const newTotal = newItems.reduce((sum, x) => sum + x.harga * x.jumlah, 0)
+    if (correcting.metode === 'Tunai' && newTotal > correcting.uangDiterima) {
+      showToast('Total baru lewat uang diterima. Batalkan lalu catat transaksi baru saja.')
+      return
+    }
+    // hitung selisih dari gabungan item lama dan baru, termasuk item yang
+    // dihapus dari koreksi (jumlah barunya 0), supaya stoknya kembali
+    const ids = [...new Set([
+      ...correcting.items.map((x) => x.produkId),
+      ...newItems.map((x) => x.produkId),
+    ])]
+    const diffs = ids.map((produkId) => {
+      const old = correcting.items.find((x) => x.produkId === produkId)
+      const next = newItems.find((x) => x.produkId === produkId)
+      return { produkId, diff: (next?.jumlah || 0) - (old?.jumlah || 0) }
+    })
+    for (const { produkId, diff } of diffs) {
+      const p = db.products.find((y) => y.id === produkId)
+      if (p && p.stok != null && diff > p.stok) {
+        showToast(`Stok ${p.nama} tinggal ${p.stok} ${p.satuan}, koreksi tidak bisa disimpan.`)
+        return
+      }
+    }
     mutate((d) => {
       const t = d.transactions.find((x) => x.id === correcting.id)
-      // sesuaikan stok dari selisih jumlah
-      newItems.forEach((nx) => {
-        const old = t.items.find((x) => x.produkId === nx.produkId)
-        const diff = nx.jumlah - (old ? old.jumlah : 0)
-        const p = d.products.find((y) => y.id === nx.produkId)
-        if (p && p.stok != null && diff !== 0) p.stok -= diff
+      diffs.forEach(({ produkId, diff }, i) => {
+        const p = d.products.find((y) => y.id === produkId)
+        if (p && p.stok != null && diff !== 0) {
+          p.stok -= diff
+          d.mutations.unshift({
+            id: `MUT-KOREKSI-${t.id}-${i}-${Date.now()}`,
+            tanggal: new Date().toISOString(),
+            produkId: p.id,
+            nama: p.nama,
+            jenis: diff > 0 ? 'keluar' : 'masuk',
+            jumlah: Math.abs(diff),
+            keterangan: `Koreksi ${t.id}`,
+          })
+        }
       })
       t.items = newItems.map((x) => ({ ...x, subtotal: x.harga * x.jumlah }))
       t.total = t.items.reduce((s, x) => s + x.subtotal, 0)
