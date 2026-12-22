@@ -96,11 +96,11 @@ export default function Stok() {
   const table = (
     <section className="card" style={{ overflow: 'hidden' }}>
       <div className="tbl-wrap">
-        <table className="tbl">
+        <table className="tbl stok-table">
         <thead>
           <tr>
             <th>Barang</th><th>Satuan</th><th className="num">Sisa</th>
-            <th className="num">Min</th><th>Status</th><th style={{ width: 150 }}>Level</th>
+            <th className="num">Min</th><th>Status</th><th style={{ width: 120 }}>Level</th>
           </tr>
         </thead>
         <tbody>
@@ -131,7 +131,7 @@ export default function Stok() {
 
   return (
     <div>
-      <div className="stat-3">
+      <div className="stat-3 stok-stats">
         <div className="card card-pad">
           <span className="stat-label">Total item</span>
           <div className="stat-value">{all.length}</div>

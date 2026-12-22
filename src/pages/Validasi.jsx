@@ -77,10 +77,10 @@ export default function Validasi() {
       <div className="main-side">
         <section className="card" style={{ overflow: 'hidden' }}>
           <div className="tbl-wrap">
-            <table className="tbl" style={{ tableLayout: 'fixed' }}>
+            <table className="tbl validasi-table" style={{ tableLayout: 'fixed' }}>
             <colgroup>
-              <col style={{ width: 96 }} /><col style={{ width: 62 }} /><col />
-              <col style={{ width: 104 }} /><col style={{ width: 148 }} />
+              <col style={{ width: 88 }} /><col style={{ width: 54 }} /><col />
+              <col style={{ width: 96 }} /><col style={{ width: 140 }} />
             </colgroup>
             <thead>
               <tr>

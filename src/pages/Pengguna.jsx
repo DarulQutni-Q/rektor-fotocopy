@@ -123,7 +123,7 @@ export default function Pengguna() {
               </div>
             ) : (
               <button className="link-btn" style={{ color: 'var(--muted)' }} onClick={() => setConfirmReset(true)}>
-                <RotateCcw size={13} style={{ verticalAlign: -2, marginRight: 5 }} />
+                <RotateCcw size={13} />
                 Reset data demo
               </button>
             )}
