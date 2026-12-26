@@ -1,9 +1,28 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createClient } from '@supabase/supabase-js'
 import { buildSeed } from './seed.js'
 import { dateKey } from './format.js'
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabaseConfig.js'
 
 const DB_KEY = 'rektor-fotocopy-db-v2'
 const SESSION_KEY = 'rektor-fotocopy-session'
+
+// Config kosong = mode lokal, persis kayak sebelum ada database.
+// Kalau terisi, seluruh state disimpan sebagai satu baris JSON di
+// tabel rektor_state biar nyambung antar perangkat.
+const supabase =
+  SUPABASE_URL && SUPABASE_ANON_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null
+
+// Penanda tulisan sendiri di dalam data, biar event realtime dari
+// tulisan kita tidak diterapkan balik ke state.
+const CLIENT_ID = Math.random().toString(36).slice(2)
+
+function stripMarker(data) {
+  const { _client, ...clean } = data
+  return clean
+}
 
 const StoreContext = createContext(null)
 
@@ -24,12 +43,123 @@ export function StoreProvider({ children }) {
   const [userId, setUserId] = useState(() => localStorage.getItem(SESSION_KEY))
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
+  // Selama ambil data pertama dari Supabase, halaman belum ditampilkan,
+  // jadi tidak ada mutate yang bisa menimpa data remote sebelum termuat.
+  const [loading, setLoading] = useState(!!supabase)
+  const [connected, setConnected] = useState(false)
+  const remoteReady = useRef(false)
+  const skipUpsert = useRef(false)
+  const upsertTimer = useRef(null)
+  const dbRef = useRef(db)
+  dbRef.current = db
 
   const user = db.users.find((u) => u.id === userId && u.aktif) || null
 
+  const pushRemote = useCallback(async (data) => {
+    const { error } = await supabase.from('rektor_state').upsert({
+      id: 1,
+      data: { ...data, _client: CLIENT_ID },
+      updated_at: new Date().toISOString(),
+    })
+    setConnected(!error)
+  }, [])
+
+  // Cache lokal selalu ditulis. Ke Supabase cuma kalau sudah tersambung,
+  // di-debounce biar ketikan beruntun tidak jadi banyak request.
   useEffect(() => {
     localStorage.setItem(DB_KEY, JSON.stringify(db))
-  }, [db])
+    if (!remoteReady.current) return
+    if (skipUpsert.current) {
+      skipUpsert.current = false
+      return
+    }
+    clearTimeout(upsertTimer.current)
+    upsertTimer.current = setTimeout(() => pushRemote(dbRef.current), 500)
+  }, [db, pushRemote])
+
+  useEffect(() => {
+    if (!supabase) return
+    let cancelled = false
+    let channel = null
+
+    const applyRemote = (data) => {
+      skipUpsert.current = true
+      setDb(stripMarker(data))
+    }
+
+    ;(async () => {
+      try {
+        // Batas 4 detik buat seluruh ambil data pertama. Lewat itu atau
+        // error, jatuh ke data lokal biar demo tidak pernah nyangkut.
+        const controller = new AbortController()
+        const timer = setTimeout(() => controller.abort(), 4000)
+        try {
+          const { data: row, error } = await supabase
+            .from('rektor_state')
+            .select('data')
+            .eq('id', 1)
+            .maybeSingle()
+            .abortSignal(controller.signal)
+          if (error) throw error
+          if (row?.data?.users) {
+            if (!cancelled) applyRemote(row.data)
+          } else {
+            // Baris belum ada, isi seed yang sama kayak mode lokal.
+            // ignoreDuplicates: kalau perangkat lain duluan ngisi,
+            // yang dipakai punya dia, makanya ambil ulang setelahnya.
+            const seed = buildSeed()
+            const { error: upErr } = await supabase
+              .from('rektor_state')
+              .upsert(
+                {
+                  id: 1,
+                  data: { ...seed, _client: CLIENT_ID },
+                  updated_at: new Date().toISOString(),
+                },
+                { onConflict: 'id', ignoreDuplicates: true },
+              )
+              .abortSignal(controller.signal)
+            if (upErr) throw upErr
+            const { data: row2, error: err2 } = await supabase
+              .from('rektor_state')
+              .select('data')
+              .eq('id', 1)
+              .maybeSingle()
+              .abortSignal(controller.signal)
+            if (err2) throw err2
+            if (!cancelled) applyRemote(row2?.data?.users ? row2.data : seed)
+          }
+        } finally {
+          clearTimeout(timer)
+        }
+        if (cancelled) return
+        remoteReady.current = true
+        setConnected(true)
+        channel = supabase
+          .channel('rektor-state')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'rektor_state', filter: 'id=eq.1' },
+            (payload) => {
+              const data = payload.new?.data
+              if (!data?.users || data._client === CLIENT_ID) return
+              applyRemote(data)
+            },
+          )
+          .subscribe()
+      } catch {
+        // Supabase tidak terjangkau, lanjut pakai data lokal sesi ini.
+        if (!cancelled) setConnected(false)
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    })()
+
+    return () => {
+      cancelled = true
+      if (channel) supabase.removeChannel(channel)
+    }
+  }, [])
 
   // sesi berakhir setelah 15 menit tanpa aktivitas (DR-03)
   useEffect(() => {
@@ -94,9 +224,28 @@ export function StoreProvider({ children }) {
     localStorage.setItem(DB_KEY, JSON.stringify(seed))
   }, [])
 
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <div className="brand-tile">R</div>
+        <p>Memuat data...</p>
+      </div>
+    )
+  }
+
   return (
     <StoreContext.Provider
-      value={{ db, mutate, user, login, logout, resetDemo, toast, showToast }}
+      value={{
+        db,
+        mutate,
+        user,
+        login,
+        logout,
+        resetDemo,
+        toast,
+        showToast,
+        dbStatus: connected ? 'remote' : 'local',
+      }}
     >
       {children}
     </StoreContext.Provider>

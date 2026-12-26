@@ -39,7 +39,7 @@ export const MENUS = {
 }
 
 export function Layout({ page, setPage, title, sub, children }) {
-  const { db, user, logout, toast } = useStore()
+  const { db, user, logout, toast, dbStatus } = useStore()
   const [drawer, setDrawer] = useState(false)
   const menu = MENUS[user.peran]
   const waiting = db.transactions.filter(
@@ -124,6 +124,11 @@ export function Layout({ page, setPage, title, sub, children }) {
           <button className="logout-btn" onClick={logout} title="Keluar" aria-label="Keluar">
             <LogOut size={17} />
           </button>
+        </div>
+
+        <div className="db-status">
+          <span className={`db-dot ${dbStatus === 'remote' ? 'on' : ''}`} />
+          {dbStatus === 'remote' ? 'Database tersambung' : 'Data lokal'}
         </div>
       </aside>
 
